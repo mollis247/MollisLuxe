@@ -1,4 +1,4 @@
-import "./ProductCard.css";
+import "../../src/index.css";
 
 const ProductCard = ({ product, openQuickView }) => {
   return (

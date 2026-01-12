@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
-import "../components/product.css";
+import "../src/index.css";
 
 const Products = ({ openQuickView, search }) => {
   const [products, setProducts] = useState([]);
