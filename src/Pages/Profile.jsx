@@ -30,7 +30,7 @@ const Profile = () => {
     const fetchUserData = async () => {
       try {
         const response = await axios.get(
-          `http://localhost:5006/api/v1/get-user/${user.id}`,
+          `https://backend-sqn8.onrender.com/api/v1/get-user/${user.id}`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -56,7 +56,7 @@ const Profile = () => {
           // Fetch user's orders
           try {
             const ordersResponse = await axios.get(
-              "http://localhost:5006/api/v1/orders",
+              "https://backend-sqn8.onrender.com/api/v1/orders",
               {
                 headers: {
                   Authorization: `Bearer ${token}`,

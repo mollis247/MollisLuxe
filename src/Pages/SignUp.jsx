@@ -33,7 +33,7 @@ const Signup = () => {
       try {
         setLoading(true);
         const response = await axios.post(
-          "http://localhost:5006/api/v1/signUp",
+          "https://backend-sqn8.onrender.com/api/v1/signUp",
           {
             profilePicture: image,
             ...values,

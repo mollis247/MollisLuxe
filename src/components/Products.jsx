@@ -9,7 +9,7 @@ const Products = ({ openQuickView, search }) => {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        const res = await axios.get("http://localhost:5006/api/v1/products");
+        const res = await axios.get("https://backend-sqn8.onrender.com/api/v1/products");
         setProducts(res.data.products || []);
       } catch (error) {
         console.log("Failed to fetch products", error);

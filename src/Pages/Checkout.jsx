@@ -57,7 +57,7 @@ const Checkout = () => {
       console.log("📤 Submitting order:", orderData);
 
       const response = await axios.post(
-        "http://localhost:5006/api/v1/order",
+        "https://backend-sqn8.onrender.com/api/v1/order",
         orderData,
         {
           headers: {

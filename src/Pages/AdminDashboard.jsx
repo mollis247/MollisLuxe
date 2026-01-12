@@ -21,7 +21,7 @@ const AdminDashboard = () => {
     if (!token || !isAdmin) return;
 
     axios
-      .get("http://localhost:5006/api/v1/orders", {
+      .get("https://backend-sqn8.onrender.com/api/v1/orders", {
         headers: { Authorization: `Bearer ${token}` }
       })
       .then((res) => setOrders(res.data))
@@ -31,7 +31,7 @@ const AdminDashboard = () => {
   // Fetch products
   useEffect(() => {
     axios
-      .get("http://localhost:5006/api/v1/products")
+      .get("https://backend-sqn8.onrender.com/api/v1/products")
       .then((res) => setProducts(res.data.products || []))
       .catch(console.log);
   }, []);
@@ -63,7 +63,7 @@ const AdminDashboard = () => {
     
     try {
       await axios.post(
-        "http://localhost:5006/api/v1/addProduct",
+        "https://backend-sqn8.onrender.com/api/v1/addProduct",
         newProduct,
         { headers: { Authorization: `Bearer ${token}` } }
       );
@@ -72,7 +72,7 @@ const AdminDashboard = () => {
       setImagePreview("");
       
       // Refresh products
-      const res = await axios.get("http://localhost:5006/api/v1/products");
+      const res = await axios.get("https://backend-sqn8.onrender.com/api/v1/products");
       setProducts(res.data.products || []);
       setActiveTab("products");
     } catch (error) {
@@ -86,7 +86,7 @@ const AdminDashboard = () => {
     if (!isAdmin || !window.confirm("Delete this product?")) return;
     
     try {
-      await axios.delete(`http://localhost:5006/api/v1/products/${productId}`, {
+      await axios.delete(`https://backend-sqn8.onrender.com/api/v1/products/${productId}`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       
@@ -114,7 +114,7 @@ const AdminDashboard = () => {
     
     try {
       await axios.put(
-        `http://localhost:5006/api/v1/products/${editingProduct._id}`,
+        `https://backend-sqn8.onrender.com/api/v1/products/${editingProduct._id}`,
         editingProduct,
         { headers: { Authorization: `Bearer ${token}` } }
       );

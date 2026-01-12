@@ -8,7 +8,7 @@ const ProductDetails = () => {
 
   useEffect(() => {
     axios
-      .get(`http://localhost:5006/api/v1/products/${id}`)
+      .get(`https://backend-sqn8.onrender.com/api/v1/products/${id}`)
       .then(res => setProduct(res.data.product));
   }, [id]);
 
